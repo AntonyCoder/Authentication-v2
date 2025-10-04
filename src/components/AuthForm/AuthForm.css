@@ -1,0 +1,26 @@
+.auth-form {
+    display: flex;
+    gap: 10px;
+}
+
+.input,
+.login-btn {
+    padding: 7px;
+    border-radius: 5px;
+}
+
+.input {
+    border: 1px solid black;
+    outline: none;
+}
+
+.login-btn {
+    border: 1px solid green;
+    cursor: pointer;
+    color: green;
+}
+
+.login-btn:hover {
+    background-color: lightgreen;
+    color: #000000;
+}

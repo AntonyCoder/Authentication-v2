@@ -1,0 +1,13 @@
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background-color: rgb(241, 239, 239);
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.header-title {
+    font-weight: normal;
+}

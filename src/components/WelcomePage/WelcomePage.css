@@ -1,0 +1,21 @@
+.welcome-page{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 50px;
+}
+
+.banner{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-self: center;
+    gap: 10px;
+    
+    height: 200px;
+    width: 70%;
+    padding: 40px;
+
+    background-color: lightgray;
+    border-radius: 10px;
+}

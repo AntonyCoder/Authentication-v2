@@ -1,0 +1,20 @@
+.news-item  {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    
+    border: 1px solid black;
+    padding-bottom: 10px;
+}
+
+.news-image{
+    width: 100%;
+}
+
+.news-title, .news-content{
+    padding: 0 10px;
+}
+
+.news-content{
+    font-size: 12px;
+}
