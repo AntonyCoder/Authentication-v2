@@ -9,10 +9,11 @@ import NotFoundPage from './components/NotFoundPage/NotFoundPage';
 import { Navigate } from 'react-router-dom';
 
 function App() {
-    const [auth, setAuth] = useState(null);
+    const [auth, setAuth] = useState(false);
     const [profile, setProfile] = useState(null);
     const [loadingProfile, setLoadingProfile] = useState(false);
     const [news, setNews] = useState(null);
+    const [isInitialized, setIsInitialized] = useState(false);
 
     //Отрисовка при перезагрузке страницы
     useEffect(() => {
@@ -33,6 +34,7 @@ function App() {
 
             fetchData();
         }
+        setIsInitialized(true);
     }, [])
 
     //Обработка отправки формы авторизации
@@ -80,6 +82,11 @@ function App() {
         onLogout: handleLogout,
     }
 
+    // Показываем загрузку пока не инициализировались
+    if (!isInitialized) {
+        return <div className="app">Загрузка...</div>;
+    }
+
     return (
         <div className="app">
             <Routes>
@@ -94,6 +101,7 @@ function App() {
                         ? <NewsItem news={news} />
                         : <Navigate to="/" replace />
                 } />
+                <Route path='/notfound' element={<NotFoundPage {...commonProps} />} />
                 <Route path='*' element={<NotFoundPage {...commonProps} />} />
             </Routes>
 

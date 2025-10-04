@@ -1,21 +1,17 @@
 import './NewsItem.css';
-import { useParams } from 'react-router-dom';
+import { useParams, Navigate } from 'react-router-dom';
 
 function NewsItem({ data, news }) {
     const { id } = useParams();
 
-    let currentData;
-
-    if (data) {
-        currentData = data;
+    if (!news && !data) {
+        return <p className="loading">Загрузка новости...</p>;
     }
 
-    if (news && Array.isArray(news)) {
-        currentData = news.find(item => item.id === id);
-    }
+    let currentData = data || news.find(item => String(item.id) === String(id));
 
     if (!currentData) {
-        return <p className="loading">Загрузка новости...</p>;
+        return <Navigate to="/notfound" replace />;
     }
 
     const { title, content, image } = currentData;
